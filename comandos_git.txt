@@ -1,0 +1,15 @@
+definición breve y ejemplos de comandos de github
+
+git --version   :   Permite ver que versión de git se tiene instalada
+ejemplo         :   git --version (mostraria la version 2.54.0.windows.1)
+
+git init        :   Inicia el repositorio en la carpeta actual
+
+git add         :   Añade los archivos que se le indican al area de preparación para ser enviadas en el commit
+ejemplo         :   git add . (el punto "." añadiria todos los archivos al area de preparación para hacer el commit)
+
+git commit      :   Registra los cambios en los archivos marcados por el comando anterior (git add) en el repositorio y se le puede escribir un mensaje para saber que se cambió
+ejemplo         :   git commit -m "cambio de ruta de la foto" (registra los cambios en el archivo html y le coloca el mensaje para saber que se hizo)
+
+git status      :   Muestra el estado actual del directorio de trabajo y el area de preparacion. Muestra que cambios estan trackeados, no trackeados o listos para ser "commiteados".
+ejemplo         :   git status (puede mostrar que se esta trabajando en la rama main y que hay archivos que no estan trackeados)
