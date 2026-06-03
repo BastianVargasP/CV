@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#111828",
+                        "tertiary": "#c8a0f0",
+                        "surface-variant": "#1a2438",
+                        "on-surface-variant": "#a0b4c4",
+                        "error-container": "#3d1414",
+                        "tertiary-container": "#3d2060",
+                        "surface-container-high": "#1a2438",
+                        "surface-container-lowest": "#0a0e1a",
+                        "on-tertiary-fixed-variant": "#4d2a73",
+                        "on-secondary-container": "#c0d8e8",
+                        "on-error": "#1a0000",
+                        "secondary": "#88b4cc",
+                        "on-surface": "#e0e8f0",
+                        "on-primary-fixed-variant": "#004d73",
+                        "surface-dim": "#0f1524",
+                        "outline": "#4a6070",
+                        "on-tertiary-container": "#e8d0ff",
+                        "tertiary-fixed": "#e8d0ff",
+                        "secondary-fixed": "#c0d8e8",
+                        "primary-container": "#0e4d6e",
+                        "inverse-surface": "#e0e8f0",
+                        "surface-tint": "#7dd3fc",
+                        "inverse-primary": "#0a4c6e",
+                        "primary": "#7dd3fc",
+                        "surface-container-highest": "#202c42",
+                        "inverse-on-surface": "#0a0e1a",
+                        "on-error-container": "#ffb3b3",
+                        "on-tertiary": "#1a002e",
+                        "on-secondary-fixed-variant": "#2a4a5e",
+                        "surface-container": "#141c2e",
+                        "primary-fixed-dim": "#7dd3fc",
+                        "on-background": "#e0e8f0",
+                        "tertiary-fixed-dim": "#c8a0f0",
+                        "on-tertiary-fixed": "#1a002e",
+                        "background": "#0a0e1a",
+                        "outline-variant": "#2a3a48",
+                        "surface": "#0f1524",
+                        "secondary-container": "#1a3a4e",
+                        "surface-bright": "#1a2438",
+                        "on-primary-container": "#c8eaff",
+                        "secondary-fixed-dim": "#88b4cc",
+                        "error": "#ff6b6b",
+                        "primary-fixed": "#c8eaff",
+                        "on-primary": "#001f2e",
+                        "on-primary-fixed": "#001f2e",
+                        "on-secondary": "#001f2e",
+                        "on-secondary-fixed": "#0d1f2b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xxl": "80px",
+                        "xs": "4px",
+                        "container-max": "1400px",
+                        "xl": "48px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-mobile": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0e1a;
+            color: #e0e8f0;
+            scroll-behavior: smooth;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .section-fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+
+        .glass-card {
+            background: rgba(26, 36, 56, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glacier-bg {
+            background: radial-gradient(circle at 50% -20%, #1a2438 0%, #0a0e1a 100%);
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md selection:bg-primary selection:text-on-primary glacier-bg min-h-screen">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-background/40 backdrop-blur-xl border-b border-white/5 shadow-2xl">
+        <div class="max-w-container-max mx-auto flex justify-between items-center h-16 px-12">
+            <span class="font-headline-md text-headline-md font-bold text-primary text-nowrap">Bastián Vargas</span>
+            <div class="hidden lg:flex gap-lg items-center">
+                <a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1" href="#home">Inicio</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors text-nowrap"
+                    href="#about">Sobre mí</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#education">Formación</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#experience">Experiencia</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#portfolio">Portafolio</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#contact">Contacto</a>
+                <button
+                    class="ml-sm bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md hover:shadow-[0_0_20px_rgba(125,211,252,0.3)] active:scale-95 transition-all text-nowrap">
+                    Descargar CV
+                </button>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="lg:hidden text-primary p-sm">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+    <main class="max-w-container-max mx-auto mt-[120px] px-12">
+        <!-- Hero / Home Section -->
+        <section class="section-fade md:text-left visible grid grid-cols-1 md:grid-cols-2 gap-xl items-center mb-xxl scroll-mt-[120px]"
+            id="home">
+            <div class="scroll-reveal">
+                <h1 class="font-display text-display mb-md text-on-background">Soy <span
+                        class="text-primary italic">Bastián Vargas Parrao</span>, diseñando con precisión.</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-lg">Soy un Desarrollador
+                    Frontend enfocado en crear interfaces digitales tranquilas, accesibles y de alto rendimiento para
+                    empresas innovadoras.</p>
+                <div class="flex gap-md justify-center md:justify-start">
+                    <a class="bg-primary text-on-primary px-lg py-md rounded-xl font-label-md text-label-md hover:shadow-[0_0_25px_rgba(125,211,252,0.2)] transition-all text-nowrap"
+                        href="#portfolio">Ver Trabajos</a>
+                    <a class="text-primary px-lg py-md rounded-xl font-label-md text-label-md border border-primary/20 hover:bg-primary/5 transition-all"
+                        href="#contact">Contactame</a>
+                </div>
+            </div>
+            <div class="relative scroll-reveal flex justify-center md:justify-end">
+                <div
+                    class="w-full max-w-[400px] aspect-square rounded-full overflow-hidden border-8 border-surface-container-highest/30 shadow-2xl">
+                    <img alt="Professional Portrait" class="w-full h-full object-cover"
+                        data-alt="A professional and serene portrait of a creative professional in a bright, minimalist studio setting."
+                        src="./assets/img/foto2.jpeg">
+                </div>
+                <div
+                    class="absolute -bottom-4 -right-4 w-32 h-32 bg-primary rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse">
+                </div>
+            </div>
+        </section>
+        <!-- About Section -->
+        <section class="section-fade visible mb-xxl scroll-mt-[120px]" id="about">
+            <div class="flex flex-col gap-lg">
+                <h2 class="font-label-md uppercase tracking-[0.2em] text-primary text-headline-md">Sobre mí</h2>
+                <div class="grid grid-cols-1 gap-xl">
+                    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed max-w-4xl">Graduado en
+                        Desarrollo Frontend con sólidas bases en HTML, CSS, JavaScript y React. He completado cursos y
+                        proyectos en diseño responsivo y desarrollo de interfaces de usuario.
+                        Estoy deseoso de aprovechar mis habilidades creativas y analíticas para crear
+                        experiencias de usuario atractivas y lograr mejoras en la satisfacción del usuario
+                        en un entorno tecnológico dinámico.</p>
+                    <div class="flex flex-wrap gap-sm"><span
+                            class="glass-card text-secondary px-md py-xs rounded-lg font-label-md text-label-md">HTML5</span><span
+                            class="glass-card text-secondary px-md py-xs rounded-lg font-label-md text-label-md">CSS3</span><span
+                            class="glass-card text-secondary px-md py-xs rounded-lg font-label-md text-label-md">Javascript
+                            6</span><span
+                            class="glass-card text-secondary px-md py-xs rounded-lg font-label-md text-label-md">React</span><span
+                            class="glass-card text-secondary px-md py-xs rounded-lg font-label-md text-label-md">Responsive
+                            Design</span></div>
+                </div>
+            </div>
+        </section>
+        <!-- Experience Section (Timeline Pattern) -->
+        <section class="section-fade visible mb-xxl scroll-mt-[120px]" id="experience">
+            <h2 class="font-label-md uppercase tracking-[0.2em] text-primary mb-xl text-headline-md">Experiencia</h2>
+            <div class="space-y-xl max-w-5xl"><!-- Entry 1 -->
+                <div class="relative pl-lg border-l-2 border-outline-variant/30">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 bg-primary rounded-full shadow-[0_0_10px_#7dd3fc]">
+                    </div>
+                    <div class="flex flex-col md:flex-row md:justify-between items-baseline mb-sm">
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Programador de juegos educativos
+                        </h3>
+                        <span class="font-label-md text-label-md text-secondary">2022 – 2024</span>
+                    </div>
+                    <p class="font-label-md text-label-md text-primary mb-md">Colegio Aconcagua</p>
+                    <div class="font-body-md text-body-md text-on-surface-variant space-y-2">
+                        <p class="">• Colaboré con un equipo multifuncional para planificar flujos de trabajo de
+                            desarrollo y traducir guiones educativos en juegos funcionales.</p>
+                        <p class="">• Desarrollé más de 20 juegos educativos siguiendo guiones detallados, cubriendo
+                            diversos temas como matemáticas, ciencias, biología, clima, animales, formas y fechas para
+                            estudiantes de educación básica.</p>
+                        <p class="">• Programé la lógica de juego y comportamientos de objetos en GDevelop 5,
+                            implementando funciones interactivas y mecánicas educativas alineadas con los objetivos de
+                            aprendizaje.</p>
+                        <p class="">• Optimicé el rendimiento de los juegos, lo que
+                            resultó en mejores tiempos de carga y una mejor experiencia del usuario en todos los
+                            dispositivos escolares.</p>
+                        <p class="">• Realicé pruebas de control de calidad, analicé los comentarios de los evaluadores
+                            y resolví errores y problemas técnicos para garantizar un juego fluido y una eficacia
+                            educativa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Portfolio Section -->
+        <section class="section-fade visible mb-xxl scroll-mt-[120px]" id="portfolio">
+            <div class="mb-xl">
+                <h2 class="font-label-md uppercase tracking-[0.2em] text-primary mb-sm text-headline-md">Portafolio</h2>
+                <p class="text-secondary font-body-md mt-sm">Proyectos seleccionados donde la forma se une a la función.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
+                <!-- Project 1 -->
+                <div
+                    class="group glass-card rounded-xl overflow-hidden shadow-xl hover:-translate-y-2 transition-all duration-300 border-white/10 hover:border-primary/30">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Fintech Dashboard"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwt6rnCBJX4hhLUWjFnVvUQjE2HxUJChLsNxTpHTSvGOyjsGhcKSMEaS8zxRqfHoX33kCzNiUqulFSRypKY8G0yxvbr3zDWI729S76Nh4DMYegi9EUczyXzTyC--hJJvXneFxlR9SXoV8YoRadUWk_iiocujIeYMWTXFTQHNzxFNpYnc-wnmw8igMxfz5jesLgqaVh9Yo0cKhGBIyeuTouJW8ahB7EGOuyZVohr-EcbkrIx8nvBamq-e0kQ3_4zoiUMPZ0Eod1KHE">
+                    </div>
+                    <div class="p-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Aura Finance</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-2">Una plataforma
+                            holística de gestión patrimonial diseñada para reducir la ansiedad financiera a través de
+                            una visualización calmada.</p>
+                        <div class="flex gap-sm">
+                            <span
+                                class="px-sm py-1 glass-card border-none bg-white/5 text-on-surface-variant rounded-lg text-caption font-caption">Diseño
+                                de Producto</span>
+                            <span
+                                class="px-sm py-1 glass-card border-none bg-white/5 text-on-surface-variant rounded-lg text-caption font-caption">Caso
+                                de Estudio</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div
+                    class="group glass-card rounded-xl overflow-hidden shadow-xl hover:-translate-y-2 transition-all duration-300 border-white/10 hover:border-primary/30">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Dev Tooling"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC2kON9M1Zj0z_qcMbM5O_f6dHNTUdetEy94BqMQJzP0Wzl44Xzjq6TeLf099IAp3aUn9YUVbuhHhJbXR0O4pqIv5n0ewgUJt53nCHYhnl0pER1ySCRpBAdWCrxeQ60tlRfDU1AZarqBPnaf380tDDwqk-W7jBpW89rHqg1aqaAD_7VnnTORa9dimYbnZY-OBVI5FABPrJVWvd0YWIEKcaZBVPiPAhE_cxT8iN-EPLw43tiVKiEH9LIenGb1ZS2O_P0HyXpdYdYmY">
+                    </div>
+                    <div class="p-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">QuietCode SDK</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-2">Una herramienta
+                            de desarrollo enfocada en reducir la carga cognitiva durante la integración de sistemas
+                            complejos.</p>
+                        <div class="flex gap-sm">
+                            <span
+                                class="px-sm py-1 glass-card border-none bg-white/5 text-on-surface-variant rounded-lg text-caption font-caption">Ingeniería</span>
+                            <span
+                                class="px-sm py-1 glass-card border-none bg-white/5 text-on-surface-variant rounded-lg text-caption font-caption">Open
+                                Source</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div
+                    class="group glass-card rounded-xl overflow-hidden shadow-xl hover:-translate-y-2 transition-all duration-300 border-white/10 hover:border-primary/30">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Wellness App"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuALWqChay1lwe2x5hdyL5z3Kj3THUw-AvneJZXA1cQJRMquBH5JLnyxVMjh0UFTX-HNyVUQBc-6-4oM8hWPfmPxFZLgQhoriZ4hBgR71hOfoXPFF2IBCa_I_RmM6r6YqCkzzRwMHkGF803XFv7i9jLYs0I2f3e-UHSA55rOBg6HvP7el4Tm7H7s4ho7S2GxSf4lxNKep8vyj6Y6NXp2UTE70ymPX8C22jO7tVcE4E5qDvqcdAMAxmgHH_NbL5_OEeDDxHyF51j7eaw">
+                    </div>
+                    <div class="p-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Lumina Wellness</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-2">Una aplicación
+                            de seguimiento de hábitos que reemplaza los patrones adictivos con micro-interacciones
+                            conscientes.</p>
+                        <div class="flex gap-sm">
+                            <span
+                                class="px-sm py-1 glass-card border-none bg-white/5 text-on-surface-variant rounded-lg text-caption font-caption">Mobile
+                                UI</span>
+                            <span
+                                class="px-sm py-1 glass-card border-none bg-white/5 text-on-surface-variant rounded-lg text-caption font-caption">Estrategia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Education Section -->
+        <section class="section-fade visible mb-xxl scroll-mt-[120px]" id="education">
+            <h2 class="font-label-md uppercase tracking-[0.2em] text-primary mb-xl text-headline-md">Formación</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <div class="p-lg rounded-xl glass-card border border-white/5 hover-lift hover:bg-white/5">
+                    <span class="font-label-md text-label-md text-secondary">2016 — 2020</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface mt-xs">Diseñador de juegos digitales
+                    </h3>
+                    <p class="font-body-md text-body-md text-primary">Universidad Andrés Bello – Santiago, Chile</p>
+                </div>
+                <div class="p-lg rounded-xl glass-card border border-white/5 hover-lift hover:bg-white/5">
+                    <span class="font-label-md text-label-md text-secondary">2025 — 2026</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface mt-xs">Desarrollador Frontend</h3>
+                    <p class="font-body-md text-body-md text-primary mb-2">Bootcamp Desafío Latam – Santiago, Chile</p>
+
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="section-fade visible mb-xxl scroll-mt-[120px]" id="contact">
+            <h2 class="font-label-md uppercase tracking-[0.2em] text-primary mb-xl text-headline-md">Contacto</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+                <div class="space-y-lg">
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Actualmente estoy abierto a nuevas colaboraciones y proyectos. Si mi filosofía
+                        resuena contigo, iniciemos una conversación.
+                    </p>
+                    <div class="space-y-md">
+                        <div class="flex items-center gap-md">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                            <span
+                                class="font-body-md text-body-md text-on-surface">bastian.vargas.bv.bv@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-md">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                            <span class="font-body-md text-body-md text-on-surface">Lo Miranda, Doñihue, Chile /
+                                Remoto</span>
+                        </div>
+                    </div>
+                    <div class="p-lg glass-card rounded-xl max-w-md">
+                        <h4 class="font-label-md text-label-md text-primary mb-sm uppercase tracking-wider">
+                            Disponibilidad</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            Actualmente aceptando nuevos proyectos para el 2026.
+                        </p>
+                    </div>
+                </div>
+                <form class="glass-card p-xl rounded-xl space-y-lg">
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-label-md text-on-surface-variant uppercase px-1">
+                            Nombre
+                        </label>
+                        <input
+                            class="w-full bg-white/5 border-0 border-b border-outline/30 focus:border-primary focus:ring-0 rounded-lg px-md py-3 text-on-surface transition-all placeholder:text-on-surface-variant/30"
+                            placeholder="Tu nombre" type="text">
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-label-md text-on-surface-variant uppercase px-1">
+                            Email
+                        </label>
+                        <input
+                            class="w-full bg-white/5 border-0 border-b border-outline/30 focus:border-primary focus:ring-0 rounded-lg px-md py-3 text-on-surface transition-all placeholder:text-on-surface-variant/30"
+                            placeholder="email@ejemplo.com" type="email">
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-label-md text-on-surface-variant uppercase px-1">
+                            Mensaje
+                        </label>
+                        <textarea
+                            class="w-full bg-white/5 border-0 border-b border-outline/30 focus:border-primary focus:ring-0 rounded-lg px-md py-3 text-on-surface transition-all placeholder:text-on-surface-variant/30"
+                            placeholder="¿En qué puedo ayudarte?" rows="4" style="height: 147px;"></textarea>
+                    </div>
+                    <button
+                        class="w-full py-md bg-primary text-on-primary rounded-xl font-label-md text-label-md hover:shadow-[0_0_20px_rgba(125,211,252,0.3)] active:scale-95 transition-all shadow-md"
+                        type="button">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full py-xl border-t border-white/5 bg-surface-container-lowest/50 backdrop-blur-md">
+        <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-md px-12">
+            <span class="font-label-md text-label-md font-semibold text-on-surface">Bastián Vargas</span>
+            <div class="flex gap-lg">
+                <a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-all"
+                    href="https://www.linkedin.com/in/bastián-vargas-parrao/" target="_blank">LinkedIn</a>
+                <a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-all"
+                    href="https://github.com/BastianVargasP" target="_blank">GitHub</a>
+                <a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-all"
+                    href="https://www.instagram.com/b4stian/" target="_blank">Instagram</a>
+                <a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-all"
+                    href="#">Email</a>
+            </div>
+            <p class="font-caption text-caption text-on-surface-variant">© 2026. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-fade').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Navigation Highlight Logic
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                link.classList.add('text-on-surface-variant');
+
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-on-surface-variant');
+                    link.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                }
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>
